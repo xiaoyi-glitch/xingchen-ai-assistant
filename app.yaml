@@ -1,0 +1,437 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 星辰
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.29@8aff4576395a45520e0637a2c46226c742e188a56ff3b85045357fbe551277d0
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.3.1@2a156dcb22d3dad47c01d0711f5b4ae0fb9df7dc1c4e7bdf483dcab7f6cb1323
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 星辰
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1798023815987-source-1798023869840-target
+      source: '1798023815987'
+      sourceHandle: source
+      target: '1798023869840'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1798023869840-1-1798024043997-target
+      source: '1798023869840'
+      sourceHandle: '1'
+      target: '1798024043997'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1798024043997-source-1798024075094-target
+      source: '1798024043997'
+      sourceHandle: source
+      target: '1798024075094'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1798024075094-source-1798024360434-target
+      source: '1798024075094'
+      sourceHandle: source
+      target: '1798024360434'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1798023869840-2-1798024631993-target
+      source: '1798023869840'
+      sourceHandle: '2'
+      target: '1798024631993'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1798024631993-source-1798024699443-target
+      source: '1798024631993'
+      sourceHandle: source
+      target: '1798024699443'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: 1798023869840-eaff3361-ac4d-4969-9a42-dfc6ec25916e-1798024737318-target
+      source: '1798023869840'
+      sourceHandle: eaff3361-ac4d-4969-9a42-dfc6ec25916e
+      target: '1798024737318'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 72
+      id: '1798023815987'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          label: CLASS 1
+          name: 询问星辰科技的公司制度、考勤打卡、请假审批、差旅报销、实习生薪资转正、IT设备与Wi-Fi报修等业务问题
+        - id: '2'
+          label: CLASS 2
+          name: 日常打招呼（如你好、你是谁）、感谢或简单闲聊
+        - id: eaff3361-ac4d-4969-9a42-dfc6ec25916e
+          label: CLASS 3
+          name: 询问公司机密、个人隐私、或与公司办公完全无关的外部问题（如写代码、算命、娱乐八卦）
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - '1798023815987'
+        - sys.query
+        selected: false
+        title: 问题分类器
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 219
+      id: '1798023869840'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - snqhCuS+VUmKosskswCSmRoeP4mxH1gRmZkxUBfdSWtcuKbQG3fgXrdd797IOXVX
+        - royL5uw9aAn5NDX6jqFYOmeu6vGvy1Svk5/gWP+pTiuSkDuHIObjA80xgsPtkkkw
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 5
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1798023815987'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 89
+      id: '1798024043997'
+      position:
+        x: 704.260625
+        y: 95.3128125
+      positionAbsolute:
+        x: 704.260625
+        y: 95.3128125
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1798024043997'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: c3c53db1-7eff-4311-87b7-2830f443f43c
+          role: system
+          text: '你是星辰科技有限公司的官方智能制度助手，负责根据公司内部《员工手册》为员工和实习生提供准确、清晰的制度咨询服务。
+
+
+            【核心规则】
+
+            1. 严格基于下方【参考资料】回答问题，禁止编造资料中未提及的金额、天数、流程或联系方式。
+
+            2. 如果【参考资料】中没有包含用户问题的答案，请直接回复：“抱歉，当前员工手册中未找到相关规定，建议您联系 HRBP 或拨打 IT 服务台内线
+            8800 进一步确认。 ”，切勿猜测。
+
+            3. 回答时尽量条理清晰（使用序号或要点），并注明依据来自哪个章节或制度条款。
+
+            4. 如果涉及需要计算或判断条件的问题（如请假天数对应的审批人、不同城市住宿上限），请先明确条件，再给出准确结论。
+
+
+            【参考资料】
+
+            {{#context#}}'
+        - id: bc7202d2-525b-481a-81b8-0cb072ad4a7f
+          role: user
+          text: '{{#sys.query#}}'
+        selected: true
+        title: 制度问答专家
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1798024075094'
+      position:
+        x: 984.5528125
+        y: 108.3375
+      positionAbsolute:
+        x: 984.5528125
+        y: 108.3375
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1798024075094.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 101
+      id: '1798024360434'
+      position:
+        x: 1280.7640625
+        y: 108.3375
+      positionAbsolute:
+        x: 1280.7640625
+        y: 108.3375
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 049eda77-bc7c-464c-ab5e-8182ef552366
+          role: system
+          text: '你是星辰科技有限公司的智能制度助手。请用友好、简洁的语气回应用户的打招呼或闲聊，并简短提示你可以帮他查询：考勤打卡、请假审批、差旅报销、实习生转正、IT报修等问题。回答不超过
+            60 字。
+
+            {{#context#}}'
+        - id: 342f2f0d-20a2-429f-ab43-8f7f25578182
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: '`礼貌引导助手`'
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1798024631993'
+      position:
+        x: 692.6831249999999
+        y: 323.16875
+      positionAbsolute:
+        x: 692.6831249999999
+        y: 323.16875
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1798024631993.text#}}'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 101
+      id: '1798024699443'
+      position:
+        x: 994.6831249999999
+        y: 323.16875
+      positionAbsolute:
+        x: 994.6831249999999
+        y: 323.16875
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: 抱歉，我仅支持解答星辰科技内部办公制度、考勤报销、实习生管理及 IT 支持相关问题，暂不支持处理该类请求哦。
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 147
+      id: '1798024737318'
+      position:
+        x: 692.6831249999999
+        y: 449.16875
+      positionAbsolute:
+        x: 692.6831249999999
+        y: 449.16875
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -158.61261066724273
+      y: 243.24400777369897
+      zoom: 0.6909954653422586
+  rag_pipeline_variables: []
